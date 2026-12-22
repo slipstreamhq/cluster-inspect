@@ -1,0 +1,22 @@
+[package]
+name         = "glommio-cluster-inspect"
+version      = "0.1.0"
+edition      = "2024"
+rust-version = "1.92"
+license      = "Apache-2.0 OR MIT"
+authors      = ["Henrik Ma Johansson <dahankzter@gmail.com>"]
+repository   = "https://github.com/slipstreamhq/cluster-inspect"
+readme       = "README.md"
+description  = "Pure-Rust #![no_std] + alloc, #![forbid(unsafe_code)] cluster inspection JSON schema, configurable AdminConfig, and Prometheus exposition formatter shared across Tokio, Linux io_uring Glommio, and bare-metal UEFI clusters."
+keywords     = ["no-std", "cluster", "raft", "swim", "observability"]
+categories   = ["no-std", "network-programming"]
+
+[features]
+default = ["std"]
+std     = ["serde/std"]
+
+[dependencies]
+serde = { version = "1", default-features = false, features = ["alloc", "derive"] }
+
+[dev-dependencies]
+serde_json = { version = "1", default-features = false, features = ["alloc"] }
